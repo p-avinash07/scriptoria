@@ -1,0 +1,21 @@
+# Environment & API keys
+.env
+*.env
+
+# Python Cache & Virtual Environments
+__pycache__/
+*.pyc
+*.pyo
+venv/
+env/
+ENV/
+
+# Flask Session & Runtime Logs
+flask_session/
+*.log
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

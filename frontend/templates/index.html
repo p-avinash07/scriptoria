@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Experience the Future of Storytelling</h1>
+        <p class="hero-subtitle">Dive into a cinematic universe crafted for creators.</p>
+        <div class="hero-actions">
+            <a href="#creator-studio" class="primary-btn">Start Creating</a>
+            <a href="#features" class="secondary-btn">Learn More</a>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="glowing-orb"></div>
+    </div>
+</section>
+
+<section id="creator-studio" class="studio-section">
+    <div class="studio-container">
+        <h2 class="section-title">The Studio</h2>
+        <p class="section-subtitle">Select your active role to generate specialized screenplay, director vision, or producer budget breakdowns.</p>
+
+        <div class="input-panel">
+            <div class="mode-badge-bar" id="mode-badge-bar">
+                <span class="mode-badge active-writer" id="active-mode-badge">✍️ Writer Mode Active</span>
+                <span class="mode-desc" id="mode-desc-text">Generates Hollywood-standard screenplay with dialogue & scene headings.</span>
+            </div>
+
+            <div class="form-group">
+                <label for="story-input">Your Story Concept / Scene Prompt</label>
+                <textarea id="story-input"
+                    placeholder="A detective discovers an antique pocket watch on Mars that ticks backward..."></textarea>
+            </div>
+
+            <div class="controls-row">
+                <div class="control-group">
+                    <label for="director-mode">Active Role Mode</label>
+                    <select id="director-mode" class="custom-select">
+                        <option value="writer" selected>✍️ Writer Mode (Screenplay & Dialogue)</option>
+                        <option value="director">🎥 Director Mode (Visuals & Camera Strategy)</option>
+                        <option value="producer">💼 Producer Mode (Budget & Financial Breakdown)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="language-select">Target Language</label>
+                    <select id="language-select" class="custom-select">
+                        <option value="English" selected>English</option>
+                        <option value="Hindi">Hindi (हिन्दी)</option>
+                        <option value="Hinglish">Hinglish (Mix)</option>
+                        <option value="Telugu">Telugu (తెలుగు)</option>
+                        <option value="Tamil">Tamil (தமிழ்)</option>
+                        <option value="Kannada">Kannada (கன்னட)</option>
+                        <option value="Malayalam">Malayalam (മലയാളം)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="style-select">Cinematic Style</label>
+                    <select id="style-select" class="custom-select">
+                        <option value="Cinematic" selected>🎬 Cinematic & Atmospheric</option>
+                        <option value="Colloquial">💬 Colloquial & Natural</option>
+                        <option value="Formal">📜 Formal & Classic</option>
+                        <option value="Rural">🌾 Rural & Rustic</option>
+                        <option value="Urban">🏙️ Urban & Modern</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="generate-btn" class="generate-btn">
+                <span class="btn-text">Generate Output</span>
+                <div class="loader-spinner hidden"></div>
+            </button>
+        </div>
+
+        <div id="output-panel" class="output-panel hidden">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="screenplay" id="tab-screenplay-btn">Screenplay & Output</button>
+                <button class="tab-btn" data-tab="producer" id="tab-producer-btn">💼 Producer & Budget</button>
+                <button class="tab-btn" data-tab="shotlist" id="tab-shotlist-btn">🎥 Director Shot List</button>
+                <button class="tab-btn" data-tab="analysis" id="tab-analysis-btn">📊 Emotional Arc</button>
+            </div>
+
+            <!-- Main Output / Screenplay View -->
+            <div id="screenplay-view" class="tab-content active">
+                <div class="export-controls">
+                    <span class="output-title-label" id="main-output-label">Generated Output</span>
+                    <div class="export-btn-group">
+                        <button class="export-btn" data-format="pdf">Export PDF</button>
+                        <button class="export-btn" data-format="docx">Export Word</button>
+                        <button class="export-btn" data-format="txt">Export Text</button>
+                    </div>
+                </div>
+                <div class="screenplay-content" id="screenplay-text"></div>
+            </div>
+
+            <!-- Producer & Financial Budget View -->
+            <div id="producer-view" class="tab-content">
+                <div class="producer-container" id="producer-container">
+                    <p class="placeholder-text">Generate a screenplay or click 'Generate Producer Budget' to calculate production costs.</p>
+                </div>
+            </div>
+
+            <!-- Director Shot List View -->
+            <div id="shotlist-view" class="tab-content">
+                <div class="shotlist-grid" id="shotlist-container">
+                    <p class="placeholder-text">Shot list will be generated based on screenplay visuals.</p>
+                </div>
+            </div>
+
+            <!-- Emotional Arc Analysis View -->
+            <div id="analysis-view" class="tab-content">
+                <div class="analysis-visualization" id="analysis-chart">
+                    <p class="placeholder-text">Generate output first to see scene analytics.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="features-section">
+    <div class="feature-card">
+        <h3>Immersive Design</h3>
+        <p>Built with precision for visual impact.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Lightning Fast</h3>
+        <p>Optimized for performance and speed.</p>
+    </div>
+    <div class="feature-card">
+        <h3>AI Powered</h3>
+        <p>Next-gen storytelling assistance.</p>
+    </div>
+</section>
+{% endblock %}
